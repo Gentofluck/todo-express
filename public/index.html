@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#e8e8e8">
+	<title>Список дел</title>
+	<link rel="stylesheet" href="/styles.css">
+	<script type="module" src="/app.js"></script>
+</head>
+<body>
+	<header>
+		<a href="/">
+			<span class="brand-mark"></span>
+			<span>Список дел</span>
+		</a>
+		<div>
+			<span hidden></span>
+			<button type="button">Войти</button>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero">
+			<h1>Список дел</h1>
+			<p>Учебное приложение</p>
+		</section>
+
+		<section class="panel">
+			<div class="panel-heading">
+				<h2>Мои дела</h2>
+				<form name="group" hidden>
+					<label>
+						Группа дел
+						<input name="group" value="manual" maxlength="64" pattern="[A-Za-z0-9_\-]{1,64}" required spellcheck="false">
+					</label>
+					<button type="submit">Загрузить</button>
+				</form>
+			</div>
+
+			<form name="login">
+				<label for="token">Токен доступа</label>
+				<p>Введите токен, чтобы открыть список дел.</p>
+				<div>
+					<input id="token" name="token" type="password" autocomplete="off" placeholder="Введите токен" required>
+					<button type="submit">Войти</button>
+				</div>
+			</form>
+
+			<div hidden>
+				<form name="task">
+					<label>
+						<span>Название нового дела</span>
+						<input name="title" placeholder="Новое дело" required>
+					</label>
+					<button type="submit">Добавить</button>
+				</form>
+				<p></p>
+				<ul></ul>
+			</div>
+
+			<output></output>
+		</section>
+	</main>
+</body>
+</html>

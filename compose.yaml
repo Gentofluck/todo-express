@@ -1,0 +1,53 @@
+name: todo-express
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    environment:
+      HOST: 0.0.0.0
+      PORT: "3000"
+      MOODLE_LOGIN: ${MOODLE_LOGIN:?set MOODLE_LOGIN}
+      MOODLE_FULL_NAME: ${MOODLE_FULL_NAME:?set MOODLE_FULL_NAME}
+      API_TOKEN: ${API_TOKEN:?set API_TOKEN}
+      DATABASE_URL: postgresql://todo_app:${APP_DB_PASSWORD:?set APP_DB_PASSWORD}@db:5432/todo_study
+    ports:
+      - "127.0.0.1:${APP_PUBLISH_PORT:-3310}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/etc/todo/start-postgres.sh"]
+    environment:
+      POSTGRES_DB: todo_study
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?set APP_DB_PASSWORD}
+      REVIEWER_DB_PASSWORD: ${REVIEWER_DB_PASSWORD:?set REVIEWER_DB_PASSWORD}
+    ports:
+      - "${DB_PUBLISH_IP:-127.0.0.1}:${DB_PUBLISH_PORT:-55432}:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./db:/etc/todo:ro
+      - ./db/init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+      - ${DB_TLS_DIR:-./tls}:/run/input-tls:ro
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$APP_DB_PASSWORD\" psql -h 127.0.0.1 -U todo_app -d todo_study -Atqc 'SELECT 1'"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+volumes:
+  data: {}

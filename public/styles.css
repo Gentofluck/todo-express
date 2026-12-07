@@ -1,0 +1,410 @@
+:root
+{
+	color-scheme: light;
+	--page: #e8e8e8;
+	--surface: #fff;
+	--ink: #141414;
+	--muted: #565656;
+	--line: #dedede;
+	--lime: #e6fc43;
+	font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+	color: var(--ink);
+	background: var(--page);
+}
+
+*
+{
+	box-sizing: border-box;
+}
+
+body
+{
+	margin: 0;
+	padding-bottom: 48px;
+}
+
+[hidden]
+{
+	display: none !important;
+}
+
+body > header, main
+{
+	width: min(1200px, calc(100% - 72px));
+	margin-inline: auto;
+}
+
+body > header
+{
+	min-height: 84px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+body > header > a, body > header > div
+{
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+body > header > a
+{
+	flex-shrink: 0;
+	color: inherit;
+	text-decoration: none;
+	font-size: 23px;
+	font-weight: 750;
+	letter-spacing: -.04em;
+}
+
+.brand-mark
+{
+	display: grid;
+	place-items: center;
+	width: 37px;
+	height: 37px;
+	background: var(--ink);
+	border-radius: 10px;
+}
+
+.brand-mark::after
+{
+	content: "";
+	width: 15px;
+	height: 8px;
+	border-block-end: 4px solid var(--lime);
+	border-inline-start: 4px solid var(--lime);
+	transform: translateY(-2px) rotate(-45deg);
+}
+
+body > header > div > span
+{
+	font-size: 14px;
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+
+.hero
+{
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 284px;
+	padding: clamp(24px, 4vw, 56px);
+	border-radius: 24px;
+	background-color: var(--lime);
+	background-image: linear-gradient(90deg, var(--lime) 0%, var(--lime) 34%, transparent 65%), url("/hero.webp");
+	background-position: right 30%;
+	background-repeat: no-repeat;
+	background-size: 100% 100%, 48% auto;
+}
+
+h1, h2, p
+{
+	margin: 0;
+}
+
+h1
+{
+	font-size: clamp(48px, 7.3vw, 108px);
+	font-weight: 800;
+	line-height: .96;
+	letter-spacing: -.073em;
+}
+
+.hero p
+{
+	margin-top: 16px;
+	font-size: clamp(18px, 2.4vw, 31px);
+	font-weight: 650;
+	letter-spacing: -.035em;
+}
+
+.panel
+{
+	margin-block-start: 20px;
+	padding: clamp(22px, 3vw, 38px);
+	border-radius: 24px;
+	background: var(--surface);
+}
+
+.panel-heading, form[name="group"], form[name="login"] > div, form[name="task"], .panel ul li > div, .panel ul li > form
+{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.panel-heading
+{
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 26px;
+}
+
+h2
+{
+	font-size: clamp(32px, 4vw, 48px);
+	line-height: 1;
+	letter-spacing: -.062em;
+}
+
+form[name="group"] label, form[name="login"] label
+{
+	font-weight: 650;
+}
+
+form[name="group"] label
+{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+form[name="group"] input
+{
+	width: 135px;
+}
+
+form[name="login"]
+{
+	max-width: 555px;
+}
+
+form[name="login"] p
+{
+	margin: 5px 0 15px;
+	color: var(--muted);
+}
+
+input:not([type="checkbox"]), button
+{
+	min-height: 46px;
+	border-radius: 12px;
+	font: inherit;
+}
+
+input:not([type="checkbox"])
+{
+	min-width: 0;
+	border: 1px solid #a6a6a6;
+	background: var(--surface);
+	color: inherit;
+	padding: 0 13px;
+}
+
+form[name="login"] > div > input, form[name="task"] > label
+{
+	flex: 1;
+	min-width: 0;
+}
+
+form[name="task"] input, .panel ul form input
+{
+	width: 100%;
+}
+
+button
+{
+	flex-shrink: 0;
+	border: 0;
+	padding: 0 16px;
+	color: var(--ink);
+	background: transparent;
+	cursor: pointer;
+	font-weight: 650;
+}
+
+button:where(body > header > div > button, form[name="group"] button)
+{
+	background: #f0f0f0;
+}
+
+button[type="submit"]:not(:where(form[name="group"] button))
+{
+	background: var(--ink);
+	color: var(--surface);
+}
+
+button:hover:not(:disabled)
+{
+	background: var(--lime);
+	color: var(--ink);
+}
+
+button:disabled
+{
+	opacity: .6;
+	cursor: wait;
+}
+
+:focus-visible
+{
+	outline: 3px solid #445700;
+	outline-offset: 3px;
+}
+
+.panel div > p
+{
+	margin-top: 24px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.panel ul
+{
+	padding: 0;
+	margin: 10px 0 0;
+	list-style: none;
+}
+
+.panel ul li
+{
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 14px;
+	min-height: 61px;
+	padding: 7px 0;
+	border-top: 1px solid var(--line);
+}
+
+.panel ul li > label
+{
+	display: flex;
+	align-items: center;
+	gap: 13px;
+	min-width: 0;
+	cursor: pointer;
+}
+
+.panel ul li > label input
+{
+	flex: 0 0 auto;
+	width: 23px;
+	height: 23px;
+	margin: 0;
+	accent-color: var(--ink);
+	cursor: pointer;
+}
+
+.panel ul li > label span
+{
+	overflow-wrap: anywhere;
+}
+
+.panel ul li > label input:checked + span
+{
+	color: var(--muted);
+	text-decoration: line-through;
+}
+
+.panel ul li > div > button
+{
+	padding-inline: 9px;
+}
+
+.panel ul li > form
+{
+	grid-column: 1 / -1;
+	flex-wrap: wrap;
+}
+
+.panel ul li > form label
+{
+	flex: 1 1 200px;
+}
+
+output:not(:empty)
+{
+	display: block;
+	margin-top: 16px;
+	font-size: 15px;
+}
+
+output.error
+{
+	color: #9c2921;
+}
+
+form[name="task"] label > span, .panel ul form label > span, .panel li button > span
+{
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (max-width: 730px)
+{
+	body > header, main
+	{
+		width: calc(100% - 32px);
+	}
+
+	body > header
+	{
+		min-height: 70px;
+	}
+
+	body > header > a
+	{
+		font-size: 19px;
+	}
+
+	.hero
+	{
+		min-height: 230px;
+		background-size: 100% 100%, auto 100%;
+	}
+
+	.panel-heading
+	{
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	form[name="group"]
+	{
+		flex-wrap: wrap;
+	}
+
+	form[name="group"] input
+	{
+		width: 104px;
+	}
+}
+
+@media (max-width: 475px)
+{
+	body > header:has(> div > span:not([hidden]))
+	{
+		flex-wrap: wrap;
+		padding-block: 12px;
+	}
+
+	.hero
+	{
+		min-height: 218px;
+		justify-content: flex-end;
+		background-image: linear-gradient(90deg, var(--lime), #e6fc43d6 31%, #e6fc4322 83%), url("/hero.webp");
+	}
+
+	.panel ul li
+	{
+		grid-template-columns: 1fr;
+		gap: 3px;
+		padding-block: 10px 3px;
+	}
+
+	.panel ul li > div
+	{
+		padding-inline-start: 28px;
+	}
+}
